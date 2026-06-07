@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成华区15分钟社区生活圈分析系统</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>成华区15分钟生活圈</h2>
+        <p class="subtitle">Community Life Circle Analysis</p>
+        
+        <div class="divider"></div>
+        
+        <div class="section">
+            <h3>当前聚焦要素</h3>
+            <div id="active-name-box" class="active-title-node">暂未选择目标</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section">
+            <h3>要素属性看板</h3>
+            <div id="attribute-panel" class="attribute-box">
+                <p class="hint">请在地图上点击要素或在下方检索，此处将呈现完整空间属性表。</p>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section">
+            <h3>全局多维检索</h3>
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="输入任意关键字（如名称、道路、属性）...">
+            </div>
+            <div id="search-results" class="results-list"></div>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="section">
+            <h3>图层控制</h3>
+            <p class="layer-title">📍 便民服务配套</p>
+            <div class="checkbox-group">
+                <label><input type="checkbox" id="layer-school" checked> 🎓 教育资源 (学校)</label>
+                <label><input type="checkbox" id="layer-hospital" checked> 🏥 医疗机构 (医院)</label>
+                <label><input type="checkbox" id="layer-market" checked> 🛍️ 便民商超 (商圈)</label>
+                <label><input type="checkbox" id="layer-park" checked> 🌲 生态公园 (绿地)</label>
+            </div>
+
+            <p class="layer-title" style="margin-top: 12px;">🗺️ 基础地理网络</p>
+            <div class="checkbox-group">
+                <label><input type="checkbox" id="layer-boundary" checked> 🔷 行政边界</label>
+                <label><input type="checkbox" id="layer-road" checked> 🛣️ 城市公路网</label>
+                <label><input type="checkbox" id="layer-railway" checked> 🚂 铁路运输网</label>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section" id="analysis-result">
+            <h3>空间步行圈分析</h3>
+            <p class="hint">点击地图任意位置，系统将实时解算 800 米服务半径...</p>
+        </div>
+    </div>
+
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
